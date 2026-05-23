@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+<title>Registro Clínico Diário</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body{
+    background: linear-gradient(135deg, #0f172a, #1e293b);
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:30px;
+}
+
+.container{
+    width:100%;
+    max-width:900px;
+    background:#fff;
+    border-radius:20px;
+    padding:30px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.3);
+}
+
+.topo{
+    text-align:center;
+    margin-bottom:30px;
+}
+
+.topo h1{
+    color:#0f172a;
+    margin-bottom:10px;
+}
+
+.topo p{
+    color:#64748b;
+}
+
+.formulario{
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap:20px;
+}
+
+.campo{
+    display:flex;
+    flex-direction:column;
+}
+
+.campo label{
+    margin-bottom:8px;
+    font-weight:bold;
+    color:#334155;
+}
+
+.campo label i{
+    color:#2563eb;
+    margin-right:5px;
+}
+
+.campo input,
+.campo textarea,
+.campo select{
+    padding:12px;
+    border:2px solid #cbd5e1;
+    border-radius:10px;
+    font-size:15px;
+    transition:0.3s;
+}
+
+.campo input:focus,
+.campo textarea:focus,
+.campo select:focus{
+    border-color:#2563eb;
+    outline:none;
+}
+
+.campo textarea{
+    resize:none;
+}
+
+.botoes{
+    margin-top:30px;
+    display:flex;
+    gap:15px;
+    flex-wrap:wrap;
+}
+
+button{
+    padding:14px 20px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    font-size:15px;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+.btn-salvar{
+    background:#2563eb;
+    color:white;
+}
+
+.btn-salvar:hover{
+    background:#1d4ed8;
+}
+
+.btn-limpar{
+    background:#ef4444;
+    color:white;
+}
+
+.btn-limpar:hover{
+    background:#dc2626;
+}
+
+.registros{
+    margin-top:40px;
+}
+
+.card{
+    background:#f8fafc;
+    border-left:6px solid #2563eb;
+    padding:20px;
+    border-radius:12px;
+    margin-bottom:20px;
+}
+
+.card h3{
+    color:#0f172a;
+    margin-bottom:10px;
+}
+
+.card p{
+    margin:6px 0;
+    color:#334155;
+}
+
+.alerta{
+    color:#dc2626;
+    font-weight:bold;
+}
+
+.normal{
+    color:#16a34a;
+    font-weight:bold;
+}
+
+/* RESPONSIVO SMARTPHONE */
+
+@media (max-width: 768px){
+
+    body{
+        padding:15px;
+        align-items:flex-start;
+    }
+
+    .container{
+        padding:20px;
+        border-radius:15px;
+    }
+
+    .topo h1{
+        font-size:24px;
+    }
+
+    .topo p{
+        font-size:14px;
+    }
+
+    .formulario{
+        grid-template-columns:1fr;
+    }
+
+    .campo input,
+    .campo textarea,
+    .campo select{
+        font-size:16px;
+    }
+
+    .botoes{
+        flex-direction:column;
+    }
+
+    button{
+        width:100%;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="topo">
+        <h1>
+            <i class="fa-solid fa-heart-pulse"></i>
+            Registro Clínico Diário
+        </h1>
+
+        <p>Controle diário dos residentes da clínica</p>
+    </div>
+
+    <form id="formulario">
+
+        <div class="formulario">
+
+            <!-- NOME -->
+
+            <div class="campo">
+                <label>
+                    <i class="fa-solid fa-user"></i>
+                    Nome do Paciente
+                </label>
+
+                <input type="text" id="nome" required>
+            </div>
+
+            <!-- DATA -->
+
+            <div class="campo">
+                <label>
+                    <i class="fa-solid fa-calendar"></i>
+                    Data
+                </label>
+
+                <input type="date" id="data" required>
+            </div>
+
+            <!-- HORA -->
+
+            <div class="campo">
+                <label>
+                    <i class="fa-solid fa-clock"></i>
+                    Hora
+                </label>
+
+                <input type="time" id="hora" required>
+            </div>
+
+            <!-- PRESSÃO -->
+
+            <div class="campo">
+                <label>
+                    <i class="fa-solid fa-stethoscope"></i>
+                    Pressão Arterial
+                </label>
+
+                <input type="text" id="pa" placeholder="Ex: 12x8" required>
+            </div>
+
+            <!-- FREQUÊNCIA CARDÍACA -->
+
+            <div class="campo">
+                <label>
+                    <i class="fa-solid fa-heart"></i>
+                    Frequência Cardíaca
+                </label>
+
+                <input type="number" id="fc" placeholder="BPM" required>
+            </div>
+
+            <!-- SATURAÇÃO -->
+
+            <div class="campo">
+                <label>
+                    <i class="fa-solid fa-lungs"></i>
+                    Saturação
+                </label>
+
+                <input type="number" id="saturacao" placeholder="%" required>
+            </div>
+
+            <!-- FREQUÊNCIA RESPIRATÓRIA -->
+
+            <div class="campo">
+                <label>
+                    <i class="fa-solid fa-wind"></i>
+                    Frequência Respiratória
+                </label>
+
+                <input 
+                    type="number"
+                    id="fr"
+                    placeholder="Incursões por minuto"
+                    required
+                >
+            </div>
+
+            <!-- TEMPERATURA -->
+
+            <div class="campo">
+                <label>
+                    <i class="fa-solid fa-temperature-three-quarters"></i>
+                    Temperatura
+                </label>
+
+                <input 
+                    type="number"
+                    step="0.1"
+                    id="temperatura"
+                    placeholder="Ex: 36.5"
+                    required
+                >
+            </div>
+
+            <!-- CUIDADOR -->
+
+            <div class="campo">
+                <label>
+                    <i class="fa-solid fa-user-nurse"></i>
+                    Nome do Cuidador(a)
+                </label>
+
+                <input type="text" id="cuidadora" required>
+            </div>
+
+            <!-- TELEFONE -->
+
+            <div class="campo">
+                <label>
+                    <i class="fa-brands fa-whatsapp"></i>
+                    Telefone WhatsApp
+                </label>
+
+                <input 
+                    type="tel"
+                    id="telefone"
+                    placeholder="Ex: 5521999999999"
+                    required
+                >
+            </div>
+
+            <!-- DOR -->
+
+            <div class="campo">
+                <label>
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                    Presença de Dor
+                </label>
+
+                <select id="dor">
+
+                    <option value="Não">Não</option>
+                    <option value="Sim">Sim</option>
+
+                </select>
+            </div>
+
+            <!-- OBSERVAÇÃO -->
+
+            <div class="campo" style="grid-column: 1 / -1;">
+
+                <label>
+                    <i class="fa-solid fa-notes-medical"></i>
+                    Observações
+                </label>
+
+                <textarea
+                    id="observacao"
+                    rows="5"
+                    placeholder="Digite observações do plantão..."
+                ></textarea>
+
+            </div>
+
+        </div>
+
+        <!-- BOTÕES -->
+
+        <div class="botoes">
+
+            <button type="submit" class="btn-salvar">
+                <i class="fa-solid fa-floppy-disk"></i>
+                Salvar Registro
+            </button>
+
+            <button type="reset" class="btn-limpar">
+                <i class="fa-solid fa-trash"></i>
+                Limpar
+            </button>
+
+        </div>
+
+    </form>
+
+    <!-- REGISTROS -->
+
+    <div class="registros" id="registros"></div>
+
+</div>
+
+<script>
+
+const formulario = document.getElementById("formulario");
+const registros = document.getElementById("registros");
+
+let listaRegistros = [];
+
+formulario.addEventListener("submit", function(event){
+
+    event.preventDefault();
+
+    const nome = document.getElementById("nome").value;
+    const data = document.getElementById("data").value;
+    const hora = document.getElementById("hora").value;
+    const pa = document.getElementById("pa").value;
+    const fc = Number(document.getElementById("fc").value);
+    const saturacao = Number(document.getElementById("saturacao").value);
+    const fr = Number(document.getElementById("fr").value);
+    const temperatura = Number(document.getElementById("temperatura").value);
+    const dor = document.getElementById("dor").value;
+    const cuidadora = document.getElementById("cuidadora").value;
+    const telefone = document.getElementById("telefone").value;
+    const observacao = document.getElementById("observacao").value;
+
+    const registro = {
+        nome,
+        data,
+        hora,
+        pa,
+        fc,
+        saturacao,
+        fr,
+        temperatura,
+        dor,
+        cuidadora,
+        telefone,
+        observacao
+    };
+
+    listaRegistros.push(registro);
+
+    mostrarRegistros();
+
+    enviarWhatsApp(registro);
+
+    formulario.reset();
+
+});
+
+function mostrarRegistros(){
+
+    registros.innerHTML = "";
+
+    listaRegistros.forEach((registro) => {
+
+        let statusFC = registro.fc < 60 || registro.fc > 100
+            ? "<span class='alerta'>⚠️ Alterada</span>"
+            : "<span class='normal'>✅ Normal</span>";
+
+        let statusSat = registro.saturacao < 95
+            ? "<span class='alerta'>⚠️ Baixa</span>"
+            : "<span class='normal'>✅ Normal</span>";
+
+        registros.innerHTML += `
+
+            <div class="card">
+
+                <h3>
+                    <i class="fa-solid fa-bed"></i>
+                    ${registro.nome}
+                </h3>
+
+                <p><strong>📅 Data:</strong> ${registro.data}</p>
+
+                <p><strong>🕒 Hora:</strong> ${registro.hora}</p>
+
+                <p><strong>🩺 Pressão:</strong> ${registro.pa}</p>
+
+                <p>
+                    <strong>❤️ Frequência Cardíaca:</strong>
+                    ${registro.fc} BPM - ${statusFC}
+                </p>
+
+                <p>
+                    <strong>🫁 Saturação:</strong>
+                    ${registro.saturacao}% - ${statusSat}
+                </p>
+
+                <p>
+                    <strong>🌬️ Frequência Respiratória:</strong>
+                    ${registro.fr} irpm
+                </p>
+
+                <p>
+                    <strong>🌡️ Temperatura:</strong>
+                    ${registro.temperatura}°C
+                </p>
+
+                <p>
+                    <strong>⚠️ Presença de Dor:</strong>
+                    ${registro.dor}
+                </p>
+
+                <p>
+                    <strong>👩‍⚕️ Cuidador(a):</strong>
+                    ${registro.cuidadora}
+                </p>
+
+                <p>
+                    <strong>📱 WhatsApp:</strong>
+                    ${registro.telefone}
+                </p>
+
+                <p>
+                    <strong>📝 Observações:</strong><br>
+                    ${registro.observacao}
+                </p>
+
+            </div>
+
+        `;
+    });
+
+}
+
+function enviarWhatsApp(registro){
+
+    let statusFC = registro.fc < 60 || registro.fc > 100
+        ? "⚠️ Alterada"
+        : "✅ Normal";
+
+    let statusSat = registro.saturacao < 95
+        ? "⚠️ Baixa"
+        : "✅ Normal";
+
+    const mensagem =
+
+`🏥 *REGISTRO CLÍNICO DIÁRIO*
+
+👤 *Residente:* ${registro.nome}
+
+📅 *Data:* ${registro.data}
+
+🕒 *Hora:* ${registro.hora}
+
+🩺 *Pressão Arterial:* ${registro.pa}
+
+❤️ *Frequência Cardíaca:* ${registro.fc} BPM
+${statusFC}
+
+🫁 *Saturação:* ${registro.saturacao}%
+${statusSat}
+
+🌬️ *Frequência Respiratória:* ${registro.fr} irpm
+
+🌡️ *Temperatura:* ${registro.temperatura}°C
+
+⚠️ *Presença de Dor:* ${registro.dor}
+
+👩‍⚕️ *Cuidador(a):* ${registro.cuidadora}
+
+📝 *Observações:*
+${registro.observacao}`;
+
+    const mensagemFormatada = encodeURIComponent(mensagem);
+
+    const numero = registro.telefone;
+
+    window.open(
+        `https://wa.me/${numero}?text=${mensagemFormatada}`,
+        "_blank"
+    );
+
+}
+
+</script>
+
+</body>
+</html>
